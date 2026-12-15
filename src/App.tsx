@@ -18,12 +18,10 @@ const App = () => {
                         alert
                     </Alert>
                 )}
-                <Alert type="success">Done!</Alert>
-                {showModal && (
-                    <Modal title="modal title" onClose={() => setShowModal(false)}>
-                        <p>This is modal content</p>
-                    </Modal>
-                )}
+                <Alert type="success">Done</Alert>
+                <Modal show={showModal} title="modal title" onClose={() => setShowModal(false)}>
+                    <p> modal content</p>
+                </Modal>
             </main>
         </>
     );
