@@ -11,7 +11,7 @@ const App = () => {
                 <button className="btn btn-primary" onClick={() => setShowModal(true)}>
                     Show modal
                 </button>
-                {showModal && <Modal />}
+                {showModal && <Modal onClose={() => setShowModal(false)} />}
             </main>
         </>
     );

@@ -1,6 +1,9 @@
 import Backdrop from "../Backdrop/Backdrop.tsx";
 
-const Modal = () => {
+interface Props {
+    onClose: () => void;
+}
+const Modal = ( { onClose }:Props ) => {
     return (
         <>
             <Backdrop />
@@ -14,8 +17,14 @@ const Modal = () => {
                             <p>Modal body text will be here! </p>
                         </div>
                         <div className="modal-footer">
-                            <button type="button" className="btn btn-primary">Continue</button>
-                            <button type="button" className="btn btn-danger">Close</button>
+                            <button
+                                type="button"
+                                className="btn btn-primary">Continue</button>
+                            <button
+                                type="button"
+                                className="btn btn-danger"
+                                onClick={onClose}
+                            >Close</button>
                         </div>
                     </div>
                 </div>
