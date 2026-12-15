@@ -1,9 +1,12 @@
 import Backdrop from "../Backdrop/Backdrop.tsx";
 
-interface Props {
+import type { PropsWithChildren } from 'react';
+
+interface Props extends PropsWithChildren {
+    title: string;
     onClose: () => void;
 }
-const Modal = ( { onClose }:Props ) => {
+const Modal = ( { title ,onClose ,children }:Props ) => {
     return (
         <>
             <Backdrop />
@@ -11,10 +14,10 @@ const Modal = ( { onClose }:Props ) => {
                 <div className="modal-dialog">
                     <div className="modal-content">
                         <div className="modal-header">
-                            <h1 className="modal-title fs-5">Modal title</h1>
+                            <h1 className="modal-title fs-5"> { title }</h1>
                         </div>
                         <div className="modal-body">
-                            <p>Modal body text will be here! </p>
+                            { children }
                         </div>
                         <div className="modal-footer">
                             <button
