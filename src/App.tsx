@@ -1,8 +1,10 @@
 import { useState } from "react";
 import Modal from "./components/Modal/Modal.tsx";
+import Alert from "./components/Alert/Alert.tsx";
 
 const App = () => {
     const [showModal, setShowModal] = useState(false);
+    const [showAlert, setShowAlert] = useState(true);
 
     return (
         <>
@@ -11,8 +13,13 @@ const App = () => {
                 <button className="btn btn-primary" onClick={() => setShowModal(true)}>
                     Show modal
                 </button>
+                {showAlert && (
+                    <Alert type="warning" onDismiss={() => setShowAlert(false)}>
+                        alert
+                    </Alert>
+                )}
                 {showModal && (
-                    <Modal title=" modal title" onClose={() => setShowModal(false)}>
+                    <Modal title="modal title" onClose={() => setShowModal(false)}>
                         <p>This is modal content</p>
                     </Modal>
                 )}
