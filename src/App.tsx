@@ -18,6 +18,7 @@ const App = () => {
                         alert
                     </Alert>
                 )}
+                <Alert type="success">Done!</Alert>
                 {showModal && (
                     <Modal title="modal title" onClose={() => setShowModal(false)}>
                         <p>This is modal content</p>

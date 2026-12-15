@@ -2,7 +2,7 @@ import type { PropsWithChildren } from 'react';
 
 interface Props extends PropsWithChildren {
     type: string;
-    onDismiss: () => void;
+    onDismiss?: () => void;
 }
 
 const Alert = ( { type, children, onDismiss }:Props) => {
